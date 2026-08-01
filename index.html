@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Question... 🤫</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body
+    class="flex flex-col items-center justify-center p-4 min-h-screen relative"
+    onclick="spawnFloatingHeart(event)"
+  >
+    <!-- BACKGROUND MUSIC -->
+    <audio
+      id="bg-music"
+      src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3"
+      loop
+    ></audio>
+
+    <!-- ================= SCREEN 1: THE PLAYFUL TRAP ================= -->
+    <main
+      id="screen-1"
+      class="glass-card rounded-3xl p-8 md:p-12 text-center max-w-md w-full relative z-10 transition-all duration-500"
+    >
+      <div class="box-wrapper mb-6" onclick="openEnvelope(event)">
+        <div id="envelope" class="gift-box">
+          <div class="gift-lid"></div>
+          <div class="gift-base">
+            <span class="text-5xl mb-2">🎁</span>
+            <p class="text-sm font-semibold text-rose-500">Tap to reveal</p>
+          </div>
+
+          <div class="gift-content">
+            <div
+              id="emoji-icon"
+              class="w-16 h-16 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner transition-all"
+            >
+              🥺
+            </div>
+
+            <!-- Friendship Day quote -->
+            <p class="friend-quote">Happy Friendship Day — To the one who makes ordinary days extraordinary.</p>
+
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-800 mb-2">
+              Quick Question!
+            </h1>
+
+            <p
+              id="question-text"
+              class="text-rose-500 font-semibold text-lg mb-6 transition-all duration-300"
+            >
+              Am I the best friend ever? 🙈
+            </p>
+
+            <div
+              class="flex items-center justify-center gap-4 relative min-h-[60px] w-full"
+            >
+              <button
+                onclick="goToNextScreen(event)"
+                class="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold px-6 py-3 rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all text-base z-10"
+              >
+                YES! 🥰
+              </button>
+
+              <div
+                onmouseenter="handleNoHover()"
+                onmouseleave="handleNoLeave()"
+                class="inline-block"
+              >
+                <button
+                  id="no-btn"
+                  class="bg-slate-200 text-slate-600 font-bold px-6 py-3 rounded-full shadow transition-all duration-300 text-base"
+                >
+                  No 😜
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= SCREEN 2: THE REVEAL & DYNAMIC GRID ================= -->
+    <main
+      id="screen-2"
+      class="hidden glass-card rounded-3xl p-6 md:p-10 text-center max-w-4xl w-full relative z-10 transition-all duration-700 transform scale-90 opacity-0 my-6"
+    >
+      <!-- Header & Music Control -->
+      <div class="flex justify-between items-center mb-6">
+        <span
+          class="text-xs font-bold text-rose-500 uppercase tracking-widest bg-rose-100 px-3.5 py-1.5 rounded-full"
+        >
+          Besties Forever 🥂
+        </span>
+        <button
+          onclick="toggleMusic(event)"
+          class="text-xs font-bold text-slate-600 flex items-center gap-1.5 bg-white/80 px-3.5 py-1.5 rounded-full shadow-sm hover:bg-white transition"
+        >
+          <span id="music-disc" class="animate-spin inline-block">🎵</span>
+          <span id="music-text">Music On</span>
+        </button>
+      </div>
+
+      <!-- CORE SENTIMENT HEADING -->
+      <h2
+        class="text-2xl md:text-3xl font-bold text-slate-800 leading-snug mb-1"
+      >
+        It’s not me or you...
+      </h2>
+      <p
+        class="font-cursive text-3xl md:text-4xl text-rose-500 font-bold leading-relaxed mb-8"
+      >
+        "It is our friendship which is best! ✨"
+      </p>
+
+      <!-- DYNAMIC RESPONSIVE GRID -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 text-left">
+        <!-- CARD 1 -->
+        <div
+          class="memory-card border-2 border-rose-100 shadow-md"
+          onclick="revealCard(this, event)"
+        >
+          <div class="card-image-box">
+            <img
+              src="assets/WhatsApp Image 2026-08-01 at 22.49.52.jpeg"
+              alt="first memory"
+              class="card-image"
+            />
+            <div
+              class="card-overlay absolute inset-0 bg-rose-950/50 backdrop-blur-md flex flex-col items-center justify-center p-4 text-white text-center"
+            >
+              <span class="text-3xl mb-1 animate-pulse">🔒</span>
+              <p class="font-bold text-sm tracking-wide">
+                Tap to reveal memory & note #1
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 bg-white">
+            <span
+              class="text-[10px] bg-rose-100 text-rose-600 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-block mb-1"
+            >
+              Memory #01
+            </span>
+            <h3 class="font-cursive text-2xl font-bold text-rose-500 mb-2">
+              Let me tell you about my bestie rinki ji
+            </h3>
+            <p
+              class="note-content text-slate-600 text-xs md:text-sm leading-relaxed font-medium"
+            >
+              Ek vo insaan jis ne merko khali dosti krna he nhi zidngi jeena
+              shikya ha Ek vo insaan h jo dur ho kr bhi pass hone Aesha's kra
+              deta h the one and only my cutie si chote dimag vali bestie rinki
+              ji
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div
+          class="memory-card border-2 border-rose-100 shadow-md"
+          onclick="revealCard(this, event)"
+        >
+          <div class="card-image-box">
+            <img
+              src="assets\WhatsApp Image 2026-08-02 at 00.10.19.jpeg"
+              class="card-image"
+            />
+            <div
+              class="card-overlay absolute inset-0 bg-rose-950/50 backdrop-blur-md flex flex-col items-center justify-center p-4 text-white text-center"
+            >
+              <span class="text-3xl mb-1 animate-pulse">🔒</span>
+              <p class="font-bold text-sm tracking-wide">
+                Tap to reveal memory & note #2
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 bg-white">
+            <span
+              class="text-[10px] bg-purple-100 text-purple-600 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-block mb-1"
+            >
+              Memory #02
+            </span>
+            <h3 class="font-cursive text-2xl font-bold text-purple-500 mb-2">
+              GBU ki one and only bestie ☕
+            </h3>
+            <p
+              class="note-content text-slate-600 text-xs md:text-sm leading-relaxed font-medium"
+            >
+              Meri pheli gbu ki sachi vali dost jis se merse haste or ladte hua
+              Mca 2 saal kse khtm ho gya vo pta nhi chal jis ne merko sahi galt
+              ma fark krne shikya or jis ne mere kuch galt krne pr merko daat
+              bhi lagya!
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div
+          class="memory-card border-2 border-rose-100 shadow-md"
+          onclick="revealCard(this, event)"
+        >
+          <div class="card-image-box">
+            <img
+              src="assets\WhatsApp Image 2026-08-01 at 22.55.26.jpeg"
+              class="card-image"
+            />
+            <div
+              class="card-overlay absolute inset-0 bg-rose-950/50 backdrop-blur-md flex flex-col items-center justify-center p-4 text-white text-center"
+            >
+              <span class="text-3xl mb-1 animate-pulse">🔒</span>
+              <p class="font-bold text-sm tracking-wide">
+                Tap to reveal memory & note #3
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 bg-white">
+            <span
+              class="text-[10px] bg-amber-100 text-amber-700 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-block mb-1"
+            >
+              Memory #03
+            </span>
+            <h3 class="font-cursive text-2xl font-bold text-amber-500 mb-2">
+              Kse humri bt hui start 📸
+            </h3>
+            <p
+              class="note-content text-slate-600 text-xs md:text-sm leading-relaxed font-medium"
+            >
+              Muja aj bhi yad hai ki mai phle mai tujse bt krne se phle sochta
+              tah ki is ek bar question poch tah paper ma to akha dikhne lgi thi
+              usdin se bd tak himat nhi hui bt krne ki phir tune mujse atul sir
+              k subject pochne ko message kiya tah phir waah se bt start hui.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div
+          class="memory-card border-2 border-rose-100 shadow-md"
+          onclick="revealCard(this, event)"
+        >
+          <div class="card-image-box">
+            <img
+              src="assets\WhatsApp Image 2026-08-01 at 22.58.47.jpeg"
+              class="card-image"
+            />
+            <div
+              class="card-overlay absolute inset-0 bg-rose-950/50 backdrop-blur-md flex flex-col items-center justify-center p-4 text-white text-center"
+            >
+              <span class="text-3xl mb-1 animate-pulse">🔒</span>
+              <p class="font-bold text-sm tracking-wide">
+                Tap to reveal memory & note #4
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 bg-white">
+            <span
+              class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-2.5 py-0.5 rounded-wider uppercase inline-block mb-1"
+            >
+              Memory #04
+            </span>
+            <h3 class="font-cursive text-2xl font-bold text-emerald-500 mb-2">
+              Inner Voice 🤫
+            </h3>
+            <p
+              class="note-content text-slate-600 text-xs md:text-sm leading-relaxed font-medium"
+            >
+              Yaad h vo din jab hostel ma kis ladki ne suicide krliya tah to tu
+              bhot dar gyi thi uss raat bhar bt krti rahi thi mujse ese bhot si
+              bt h Pr ek chiz se mai gussa rahta hu ab jo rinki merse sath kab
+              ladti thi jab mere pr haq jatati thi vo ab haq chor kr bhagne lgi
+              h Pr ek bt samj de rah hu tuja jane nhi duga aayi apni marzi se
+              thi or ab jyagi he nhi bas bt khtm<br />
+              Hum phle kis trah ladte hua apni bt solve krlege bas tu bt krti
+              rah kr!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW BUTTON: WANT MORE? -->
+      <div class="text-center">
+        <button
+          onclick="openAnnoyedModal(event)"
+          class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold py-3.5 px-8 rounded-full shadow-lg transition transform hover:scale-105 active:scale-95 text-sm md:text-base"
+        >
+          <span>✨</span> Want more?
+        </button>
+      </div>
+    </main>
+
+    <!-- ANNOYED EMOJI MODAL -->
+    <div
+      id="annoyed-modal"
+      class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md hidden flex items-center justify-center p-4"
+      onclick="closeAnnoyedModal()"
+    >
+      <div
+        class="glass-card rounded-3xl p-6 md:p-8 max-w-sm w-full text-center relative border-2 border-white shadow-2xl"
+        onclick="event.stopPropagation()"
+      >
+        <!-- ANNOYED EMOJI -->
+        <div
+          class="w-20 h-20 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center text-5xl mx-auto mb-4 shadow-inner"
+        >
+          😒
+        </div>
+        <h3 class="text-2xl font-bold text-slate-800 mb-2">
+          Jyda Maza Aay rah h ky?!
+        </h3>
+        <p
+          class="text-slate-600 text-sm md:text-base leading-relaxed mb-6 font-medium"
+        >
+          Isse jyda jhuti tarif nhi kruga! Happy friendship day! 😂❤️
+        </p>
+        <button
+          onclick="closeAnnoyedModal()"
+          class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-2.5 rounded-full text-xs md:text-sm transition shadow"
+        >
+          Okay, fine! 🙈
+        </button>
+      </div>
+    </div>
+
+    <!-- SCRIPT FOR ALL INTERACTIVE LOGIC -->
+    <script src="script.js"></script>
+  </body>
+</html>
